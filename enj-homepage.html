@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이앤제이(ENJ) - 이벤트의 모든 것</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1628;
+  --navy2:#162840;
+  --navy3:#1E3555;
+  --gold:#C9A84C;
+  --gold2:#E8C878;
+  --cream:#F8F5EE;
+  --cream2:#F0EBE0;
+  --gray:#6B7280;
+  --gray2:#9CA3AF;
+  --white:#FFFFFF;
+  --text:#1A2333;
+  --radius:8px;
+  --radius-lg:16px;
+  --shadow:0 4px 24px rgba(10,22,40,0.12);
+  --shadow-lg:0 8px 48px rgba(10,22,40,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+
+/* ===== HEADER ===== */
+#header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,22,40,0.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,76,0.15);transition:all .3s}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-mark{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-weight:700;font-size:16px;color:var(--navy);letter-spacing:-1px}
+.logo-text{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:700;color:var(--white);letter-spacing:-0.5px}
+.logo-text span{color:var(--gold)}
+nav{display:flex;align-items:center;gap:32px}
+nav a{font-size:14px;font-weight:500;color:rgba(255,255,255,0.75);transition:color .2s;letter-spacing:-0.3px}
+nav a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--navy)!important;padding:8px 20px;border-radius:6px;font-weight:700!important;transition:all .2s!important}
+.nav-cta:hover{background:var(--gold2)!important;transform:translateY(-1px)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.ham span{display:block;width:22px;height:2px;background:var(--white);transition:all .3s;border-radius:2px}
+.mobile-nav{display:none;position:fixed;top:70px;left:0;right:0;background:var(--navy);z-index:999;padding:16px 24px 24px;border-bottom:1px solid rgba(201,168,76,0.2)}
+.mobile-nav.open{display:flex;flex-direction:column;gap:0}
+.mobile-nav a{padding:14px 0;font-size:15px;font-weight:500;color:rgba(255,255,255,0.8);border-bottom:1px solid rgba(255,255,255,0.06);transition:color .2s}
+.mobile-nav a:hover{color:var(--gold)}
+.mobile-nav a:last-child{border-bottom:none;background:var(--gold);color:var(--navy);text-align:center;border-radius:8px;margin-top:12px;padding:14px;font-weight:700}
+
+/* ===== HERO ===== */
+#hero{min-height:100vh;background:var(--navy);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:120px 24px 80px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),radial-gradient(ellipse 50% 50% at 20% 80%, rgba(22,40,64,0.8) 0%, transparent 70%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.hero-content{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);color:var(--gold);padding:6px 14px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:1px;margin-bottom:28px;text-transform:uppercase}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{font-family:'Noto Serif KR',serif;font-size:clamp(32px,4.5vw,58px);font-weight:700;line-height:1.25;color:var(--white);letter-spacing:-1.5px;margin-bottom:24px}
+.hero-title .highlight{color:var(--gold);display:block}
+.hero-sub{font-size:16px;line-height:1.8;color:rgba(255,255,255,0.6);margin-bottom:40px;max-width:480px;letter-spacing:-0.3px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--navy);padding:14px 28px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;border:none;display:inline-block;transition:all .25s;letter-spacing:-0.3px}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,168,76,0.35)}
+.btn-secondary{background:transparent;color:var(--white);padding:14px 28px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,0.25);display:inline-block;transition:all .25s;letter-spacing:-0.3px}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:32px;margin-top:48px}
+.stat{border-left:2px solid var(--gold);padding-left:16px}
+.stat-num{font-family:'Noto Serif KR',serif;font-size:32px;font-weight:700;color:var(--white);line-height:1}
+.stat-label{font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px;letter-spacing:-0.2px}
+.hero-visual{position:relative;z-index:1}
+.hero-card-stack{position:relative}
+.hero-card{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);border-radius:16px;padding:20px;backdrop-filter:blur(4px);transition:transform .3s}
+.hero-card:hover{transform:translateY(-4px)}
+.hero-card+.hero-card{margin-top:12px}
+.hero-card-icon{width:40px;height:40px;background:rgba(201,168,76,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.hero-card-title{font-size:14px;font-weight:600;color:var(--white);margin-bottom:4px}
+.hero-card-desc{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.hero-scroll span{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase}
+.scroll-arrow{width:20px;height:20px;border-right:1.5px solid rgba(201,168,76,0.5);border-bottom:1.5px solid rgba(201,168,76,0.5);transform:rotate(45deg);animation:bounce 1.6s infinite}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(4px)}}
+
+/* ===== SECTION COMMON ===== */
+section{padding:96px 24px}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border-bottom:1.5px solid var(--gold);padding-bottom:3px;margin-bottom:16px}
+.section-title{font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.5vw,42px);font-weight:700;letter-spacing:-1px;line-height:1.3;margin-bottom:16px;color:var(--navy)}
+.section-title.white{color:var(--white)}
+.section-sub{font-size:16px;line-height:1.8;color:var(--gray);max-width:560px;letter-spacing:-0.3px}
+.section-sub.white{color:rgba(255,255,255,0.6)}
+.section-head{margin-bottom:56px}
+
+/* ===== PARTNERS ===== */
+#partners{background:var(--cream);padding:56px 24px}
+.partners-inner{max-width:1200px;margin:0 auto}
+.partners-label{text-align:center;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray2);margin-bottom:32px}
+.partners-track{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center}
+.partner-chip{background:var(--white);border:1px solid rgba(10,22,40,0.08);border-radius:8px;padding:10px 24px;font-size:13px;font-weight:600;color:var(--navy3);letter-spacing:-0.3px;transition:all .2s;cursor:default}
+.partner-chip:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}
+
+/* ===== SERVICES ===== */
+#services{background:var(--white)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px}
+.service-card{border:1px solid rgba(10,22,40,0.08);border-radius:16px;padding:36px 28px;transition:all .3s;cursor:pointer;position:relative;overflow:hidden;background:var(--white)}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.service-card:hover{border-color:rgba(201,168,76,0.3);box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{width:56px;height:56px;background:rgba(201,168,76,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px}
+.service-title{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:10px;letter-spacing:-0.5px}
+.service-desc{font-size:14px;line-height:1.8;color:var(--gray);letter-spacing:-0.2px;margin-bottom:16px}
+.service-items{display:flex;flex-wrap:wrap;gap:6px}
+.service-tag{font-size:11px;background:var(--cream);color:var(--navy3);padding:4px 10px;border-radius:100px;font-weight:500;letter-spacing:-0.2px}
+
+/* ===== ABOUT ===== */
+#about{background:var(--navy);padding:96px 24px}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.about-feat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:20px}
+.about-feat-icon{font-size:24px;margin-bottom:10px}
+.about-feat-title{font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px}
+.about-feat-desc{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6}
+.about-img-area{position:relative}
+.about-img-box{background:var(--navy2);border:1px solid rgba(201,168,76,0.2);border-radius:20px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.about-img-box img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.about-img-placeholder{text-align:center;color:rgba(255,255,255,0.2)}
+.about-img-placeholder p{font-size:13px;margin-top:8px}
+.about-numbers{position:absolute;bottom:-20px;right:-20px;background:var(--gold);border-radius:14px;padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.abn{text-align:center}
+.abn-n{font-family:'Noto Serif KR',serif;font-size:26px;font-weight:700;color:var(--navy);line-height:1}
+.abn-l{font-size:11px;font-weight:600;color:rgba(10,22,40,0.65);margin-top:2px;letter-spacing:-0.2px}
+
+/* ===== PORTFOLIO ===== */
+#portfolio{background:var(--cream)}
+.portfolio-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.filter-btn{padding:8px 20px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid rgba(10,22,40,0.15);background:transparent;color:var(--gray);transition:all .2s;letter-spacing:-0.2px}
+.filter-btn.active,.filter-btn:hover{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.portfolio-item{border-radius:14px;overflow:hidden;background:var(--white);box-shadow:0 2px 12px rgba(10,22,40,0.06);transition:all .3s;cursor:pointer}
+.portfolio-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.portfolio-img{aspect-ratio:4/3;background:var(--cream2);overflow:hidden;position:relative}
+.portfolio-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.portfolio-item:hover .portfolio-img img{transform:scale(1.05)}
+.portfolio-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--gray2)}
+.portfolio-img-placeholder .icon{font-size:32px}
+.portfolio-img-placeholder p{font-size:12px}
+.portfolio-cat-badge{position:absolute;top:10px;left:10px;background:var(--navy);color:var(--white);font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:.5px}
+.portfolio-info{padding:16px}
+.portfolio-info h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;letter-spacing:-0.3px}
+.portfolio-info p{font-size:12px;color:var(--gray);line-height:1.5}
+.portfolio-empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--gray2)}
+.portfolio-empty p{font-size:15px;margin-top:12px}
+
+/* ===== PROCESS ===== */
+#process{background:var(--white)}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.process-grid::before{content:'';position:absolute;top:48px;left:calc(100%/6);right:calc(100%/6);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);pointer-events:none}
+.process-item{padding:32px 24px;text-align:center;position:relative}
+.process-item:nth-child(4),.process-item:nth-child(5),.process-item:nth-child(6){border-top:1px solid rgba(10,22,40,0.06)}
+.process-num{width:56px;height:56px;background:var(--navy);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:700;margin:0 auto 16px;border:3px solid var(--gold);position:relative;z-index:1}
+.process-step-title{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px;letter-spacing:-0.3px}
+.process-step-desc{font-size:13px;color:var(--gray);line-height:1.7;letter-spacing:-0.2px}
+
+/* ===== FAQ ===== */
+#faq{background:var(--cream)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.faq-item{background:var(--white);border-radius:12px;overflow:hidden;border:1px solid rgba(10,22,40,0.06);transition:box-shadow .2s}
+.faq-item:hover{box-shadow:var(--shadow)}
+.faq-q{padding:20px 24px;font-size:14px;font-weight:700;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center;letter-spacing:-0.3px;user-select:none}
+.faq-q span.arrow{width:20px;height:20px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .3s;flex-shrink:0;margin-left:12px}
+.faq-item.open .faq-q span.arrow{transform:rotate(-135deg)}
+.faq-a{padding:0 24px;font-size:13px;line-height:1.8;color:var(--gray);max-height:0;overflow:hidden;transition:all .3s;letter-spacing:-0.2px}
+.faq-item.open .faq-a{padding:0 24px 20px;max-height:200px}
+
+/* ===== CONTACT ===== */
+#contact{background:var(--navy);padding:96px 24px}
+.contact-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-form{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);border-radius:20px;padding:40px}
+.contact-form h3{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:28px;letter-spacing:-0.5px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,0.5);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px 14px;font-size:14px;color:var(--white);font-family:'Noto Sans KR',sans-serif;transition:border-color .2s;outline:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.25)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-group select{color:rgba(255,255,255,0.6);cursor:pointer}
+.form-group select option{background:var(--navy);color:var(--white)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-info{padding-top:8px}
+.contact-info h3{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:8px;letter-spacing:-0.5px}
+.contact-info .ci-sub{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:36px;line-height:1.7}
+.ci-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:24px}
+.ci-icon{width:40px;height:40px;background:rgba(201,168,76,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ci-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.ci-value{font-size:14px;color:rgba(255,255,255,0.8);line-height:1.6}
+.map-box{background:var(--navy2);border:1px solid rgba(201,168,76,0.15);border-radius:14px;padding:20px;margin-top:24px;text-align:center;color:rgba(255,255,255,0.3);font-size:13px}
+.toast{position:fixed;bottom:80px;right:24px;background:var(--navy);color:var(--white);padding:12px 20px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid var(--gold);z-index:9999;transform:translateY(100px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ===== FOOTER ===== */
+footer{background:#060E1C;padding:48px 24px 32px;border-top:1px solid rgba(201,168,76,0.12)}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-logo{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:12px}
+.footer-logo span{color:var(--gold)}
+.footer-desc{font-size:12px;line-height:1.8;color:rgba(255,255,255,0.4);letter-spacing:-0.2px}
+.footer-col h5{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:8px;transition:color .2s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.05);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,0.25)}
+.footer-biz{font-size:11px;color:rgba(255,255,255,0.2);line-height:1.7}
+
+/* ===== ADMIN BUTTON ===== */
+.admin-fab{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:rgba(10,22,40,0.8);border:1px solid rgba(201,168,76,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9000;font-size:18px;transition:all .3s;backdrop-filter:blur(4px)}
+.admin-fab:hover{background:var(--gold);border-color:var(--gold);transform:scale(1.1)}
+.admin-fab:hover span{filter:grayscale(0)}
+.admin-fab span{filter:grayscale(1) brightness(2);transition:filter .3s}
+
+/* ===== MODAL ===== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(6,14,28,0.85);z-index:9500;justify-content:center;align-items:center;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex}
+.modal{background:var(--navy2);border:1px solid rgba(201,168,76,0.2);border-radius:20px;padding:40px;width:100%;max-width:440px;position:relative}
+.modal h2{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:8px;letter-spacing:-0.5px}
+.modal p.sub{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:28px}
+.modal input[type=password]{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:14px 16px;font-size:15px;color:var(--white);font-family:'Noto Sans KR',sans-serif;outline:none;letter-spacing:3px;transition:border-color .2s;margin-bottom:8px}
+.modal input[type=password]:focus{border-color:var(--gold)}
+.modal-err{font-size:12px;color:#E24B4A;margin-bottom:16px;min-height:16px}
+.modal-btn{width:100%;background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:14px;font-size:15px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s}
+.modal-btn:hover{background:var(--gold2)}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;background:rgba(255,255,255,0.06);border:none;border-radius:50%;color:rgba(255,255,255,0.5);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{background:rgba(255,255,255,0.1);color:var(--white)}
+
+/* ===== ADMIN PANEL ===== */
+.admin-panel{display:none;position:fixed;inset:0;background:#0A1628;z-index:9600;overflow-y:auto}
+.admin-panel.show{display:block}
+.ap-header{background:var(--navy2);border-bottom:1px solid rgba(201,168,76,0.15);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:10}
+.ap-header h1{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:700;color:var(--white)}
+.ap-header h1 span{color:var(--gold)}
+.ap-close{background:rgba(255,255,255,0.06);border:none;color:rgba(255,255,255,0.6);padding:8px 16px;border-radius:6px;font-size:13px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s;display:flex;align-items:center;gap:6px}
+.ap-close:hover{background:rgba(255,255,255,0.1);color:var(--white)}
+.ap-body{max-width:1100px;margin:0 auto;padding:32px 24px}
+.ap-tabs{display:flex;gap:4px;margin-bottom:32px;background:rgba(255,255,255,0.04);padding:4px;border-radius:10px;width:fit-content;flex-wrap:wrap}
+.ap-tab{padding:8px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;color:rgba(255,255,255,0.45);border:none;background:transparent;font-family:'Noto Sans KR',sans-serif;transition:all .2s;letter-spacing:-0.2px}
+.ap-tab.active{background:var(--gold);color:var(--navy)}
+.ap-section{display:none}
+.ap-section.active{display:block}
+.ap-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:28px;margin-bottom:20px}
+.ap-card h3{font-size:16px;font-weight:700;color:var(--white);margin-bottom:20px;letter-spacing:-0.3px}
+.ap-field{margin-bottom:16px}
+.ap-field label{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:6px}
+.ap-field input,.ap-field textarea,.ap-field select{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--white);font-family:'Noto Sans KR',sans-serif;outline:none;transition:border-color .2s}
+.ap-field input:focus,.ap-field textarea:focus,.ap-field select:focus{border-color:var(--gold)}
+.ap-field textarea{resize:vertical;min-height:80px}
+.ap-field select option{background:var(--navy)}
+.ap-btn{background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+.ap-btn:hover{background:var(--gold2)}
+.ap-btn-danger{background:rgba(226,75,74,0.12);color:#E24B4A;border:1px solid rgba(226,75,74,0.2)}
+.ap-btn-danger:hover{background:rgba(226,75,74,0.2)}
+.ap-btn-sm{padding:6px 12px;font-size:12px}
+.upload-zone{border:1.5px dashed rgba(201,168,76,0.25);border-radius:10px;padding:32px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--gold);background:rgba(201,168,76,0.04)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.upload-zone-icon{font-size:32px;margin-bottom:8px}
+.upload-zone p{font-size:13px;color:rgba(255,255,255,0.4)}
+.upload-zone strong{color:var(--gold)}
+.portfolio-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:20px}
+.portfolio-list-item{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:12px;overflow:hidden}
+.pli-img{aspect-ratio:4/3;background:rgba(255,255,255,0.04);overflow:hidden}
+.pli-img img{width:100%;height:100%;object-fit:cover}
+.pli-info{padding:12px}
+.pli-info h4{font-size:12px;font-weight:700;color:var(--white);margin-bottom:2px}
+.pli-info p{font-size:11px;color:rgba(255,255,255,0.4)}
+.pli-actions{display:flex;gap:6px;margin-top:8px}
+.ap-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.faq-list-item{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:16px;margin-bottom:10px}
+.faq-list-item .faq-q-text{font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px}
+.faq-list-item .faq-a-text{font-size:12px;color:rgba(255,255,255,0.4)}
+.faq-list-item .faq-actions{margin-top:8px;display:flex;gap:6px}
+.save-indicator{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,0.3);padding:4px 10px;background:rgba(255,255,255,0.04);border-radius:100px}
+.save-indicator.saved{color:#639922}
+
+/* ===== REVEAL ===== */
+.reveal{opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero-visual{display:none}
+  .services-grid{grid-template-columns:1fr}
+  .about-inner{grid-template-columns:1fr;gap:48px}
+  .about-numbers{position:static;margin-top:20px;border-radius:12px;max-width:300px}
+  .portfolio-grid{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .process-grid::before{display:none}
+  .faq-grid{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr;gap:40px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  nav{display:none}
+  .ham{display:flex}
+  .ap-row{grid-template-columns:1fr}
+  .ap-tabs{width:100%}
+}
+@media(max-width:600px){
+  section{padding:72px 20px}
+  .hero-title{font-size:clamp(26px,8vw,40px)}
+  .hero-stats{gap:20px}
+  .stat-num{font-size:26px}
+  .portfolio-grid{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .about-features{grid-template-columns:1fr}
+  .admin-panel{position:fixed}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo" onclick="scrollToSection('hero')">
+      <div class="logo-mark">ENJ</div>
+      <div class="logo-text">이앤제이<span> ENJ</span></div>
+    </div>
+    <nav>
+      <a href="#about">회사소개</a>
+      <a href="#services">서비스</a>
+      <a href="#portfolio">포트폴리오</a>
+      <a href="#process">진행안내</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="nav-cta">문의하기</a>
+    </nav>
+    <div class="ham" id="hamBtn" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMobile()">회사소개</a>
+  <a href="#services" onclick="closeMobile()">서비스</a>
+  <a href="#portfolio" onclick="closeMobile()">포트폴리오</a>
+  <a href="#process" onclick="closeMobile()">진행안내</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#contact" onclick="closeMobile()">문의하기</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">✦ 종합 이벤트 파트너</div>
+      <h1 class="hero-title" id="heroTitle">
+        디자인부터 맞춤 제작,<br>
+        <span class="highlight">대여까지 이벤트의 모든 것</span>
+      </h1>
+      <p class="hero-sub" id="heroSub">관공서·대기업 현장 납품 경험을 바탕으로, 행사 기획부터 현장 설치·회수까지 이앤제이가 함께합니다.</p>
+      <div class="hero-btns">
+        <a href="#portfolio" class="btn-primary">포트폴리오 보기</a>
+        <a href="#contact" class="btn-secondary">견적 문의하기</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat reveal">
+          <div class="stat-num" id="statYear">10<span style="font-size:18px;color:var(--gold)">+</span></div>
+          <div class="stat-label">업력 (년)</div>
+        </div>
+        <div class="stat reveal reveal-delay-1">
+          <div class="stat-num" id="statCase">500<span style="font-size:18px;color:var(--gold)">+</span></div>
+          <div class="stat-label">납품 실적</div>
+        </div>
+        <div class="stat reveal reveal-delay-2">
+          <div class="stat-num" id="statClient">200<span style="font-size:18px;color:var(--gold)">+</span></div>
+          <div class="stat-label">파트너 기업</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="hero-card">
+          <div class="hero-card-icon">🎡</div>
+          <div class="hero-card-title">이벤트 용품 대여</div>
+          <div class="hero-card-desc">룰렛 · 추첨기 · 포토월 등 다양한 행사 용품 대여</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🎨</div>
+          <div class="hero-card-title">현수막 · 사인물 제작</div>
+          <div class="hero-card-desc">현수막 · 배너 · 폼보드 · 포맥스 맞춤 제작</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🏗️</div>
+          <div class="hero-card-title">특수 부스 제작</div>
+          <div class="hero-card-desc">전시 · 프로모션 행사 컨셉 부스 기획 제작</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('partners').scrollIntoView({behavior:'smooth'})">
+    <span>scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div id="partners">
+  <div class="partners-inner">
+    <p class="partners-label">주요 납품처 · 협력사</p>
+    <div class="partners-track" id="partnersList">
+      <div class="partner-chip">신한카드</div>
+      <div class="partner-chip">농림축산식품부</div>
+      <div class="partner-chip">삼성전자</div>
+      <div class="partner-chip">현대자동차</div>
+      <div class="partner-chip">문화체육관광부</div>
+      <div class="partner-chip">LG전자</div>
+      <div class="partner-chip">코엑스</div>
+      <div class="partner-chip">KINTEX</div>
+      <div class="partner-chip">서울시청</div>
+      <div class="partner-chip">경기도청</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-tag">Services</div>
+      <h2 class="section-title">이앤제이의 핵심 서비스</h2>
+      <p class="section-sub">단순 대여를 넘어, 디자인·제작·현장 설치까지 원스톱으로 제공합니다.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <div class="service-card reveal">
+        <div class="service-icon">🎡</div>
+        <h3 class="service-title">이벤트 용품 대여</h3>
+        <p class="service-desc">룰렛, 추첨기 등 각종 행사 용품을 고퀄리티로 대여해 드립니다. 현장 세팅·회수까지 포함된 풀패키지 서비스입니다.</p>
+        <div class="service-items">
+          <span class="service-tag">대형 룰렛</span>
+          <span class="service-tag">전동 추첨기</span>
+          <span class="service-tag">포토월 프레임</span>
+          <span class="service-tag">LED 사인보드</span>
+          <span class="service-tag">행사 테이블·의자</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">🎨</div>
+        <h3 class="service-title">현수막 · 사인물 제작</h3>
+        <p class="service-desc">행사 컨셉에 맞는 현수막, 배너, 폼보드·포맥스 사인물을 빠른 납기로 제작합니다. 디자인 시안 제공 포함.</p>
+        <div class="service-items">
+          <span class="service-tag">현수막</span>
+          <span class="service-tag">X배너 · 롤업배너</span>
+          <span class="service-tag">폼보드 사인물</span>
+          <span class="service-tag">포맥스 간판</span>
+          <span class="service-tag">현장 디자인</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">🏗️</div>
+        <h3 class="service-title">특수 부스 제작 · 설치</h3>
+        <p class="service-desc">전시회, 기업 프로모션, 관공서 행사 등 목적에 맞는 체험 부스를 기획하고 제작·설치·철거까지 일괄 진행합니다.</p>
+        <div class="service-items">
+          <span class="service-tag">체험 부스</span>
+          <span class="service-tag">포토존 부스</span>
+          <span class="service-tag">브랜드 부스</span>
+          <span class="service-tag">전시 부스</span>
+          <span class="service-tag">현장 설치·철거</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-tag" style="color:var(--gold2)">About ENJ</div>
+      <h2 class="section-title white reveal" id="aboutTitle">이벤트 현장의<br>든든한 파트너,<br>이앤제이(ENJ)</h2>
+      <p class="section-sub white reveal reveal-delay-1" id="aboutDesc">단순 장비 대여를 넘어, 행사 컨셉에 맞는 디자인과 맞춤 제작이 모두 가능한 종합 이벤트 파트너입니다. 철저한 장비 관리와 정확한 납기일 준수로 수십 곳의 행사 대행사들과 오랜 협업 관계를 이어오고 있습니다.</p>
+      <div class="about-features reveal reveal-delay-2">
+        <div class="about-feat">
+          <div class="about-feat-icon">🔧</div>
+          <div class="about-feat-title">철저한 장비 관리</div>
+          <div class="about-feat-desc">행사 전 전수 점검으로 현장 트러블 제로화</div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">⏰</div>
+          <div class="about-feat-title">납기일 100% 준수</div>
+          <div class="about-feat-desc">약속된 시간에 정확히 납품·설치합니다</div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🤝</div>
+          <div class="about-feat-title">오랜 협업 노하우</div>
+          <div class="about-feat-desc">다수의 행사 대행사와 장기 계약 파트너십</div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🚚</div>
+          <div class="about-feat-title">직접 납품·회수</div>
+          <div class="about-feat-desc">자체 차량으로 현장 납품·설치·철거 일괄 진행</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-img-area reveal reveal-delay-1">
+      <div class="about-img-box" id="aboutImgBox">
+        <div class="about-img-placeholder">
+          <div style="font-size:48px">🎪</div>
+          <p>행사 현장 이미지</p>
+        </div>
+      </div>
+      <div class="about-numbers">
+        <div class="abn"><div class="abn-n" id="aboutYear">10+</div><div class="abn-l">업력</div></div>
+        <div class="abn"><div class="abn-n" id="aboutCase">500+</div><div class="abn-l">납품 실적</div></div>
+        <div class="abn"><div class="abn-n" id="aboutClient">200+</div><div class="abn-l">파트너</div></div>
+        <div class="abn"><div class="abn-n">0</div><div class="abn-l">클레임</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-tag">Portfolio</div>
+      <h2 class="section-title">납품 실적 포트폴리오</h2>
+      <p class="section-sub">관공서부터 대기업까지, 이앤제이의 실제 납품 현장을 확인하세요.</p>
+    </div>
+    <div class="portfolio-filters reveal">
+      <button class="filter-btn active" onclick="filterPortfolio('all',this)">전체</button>
+      <button class="filter-btn" onclick="filterPortfolio('gov',this)">관공서·기관</button>
+      <button class="filter-btn" onclick="filterPortfolio('corp',this)">기업 프로모션</button>
+      <button class="filter-btn" onclick="filterPortfolio('expo',this)">전시·박람회</button>
+      <button class="filter-btn" onclick="filterPortfolio('festival',this)">축제·행사</button>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <div class="section-head reveal" style="text-align:center">
+      <div class="section-tag">Process</div>
+      <h2 class="section-title" style="margin:0 auto 16px">진행 프로세스</h2>
+      <p class="section-sub" style="margin:0 auto">문의부터 납품·회수까지, 이앤제이의 체계적인 6단계 프로세스입니다.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-item reveal">
+        <div class="process-num">01</div>
+        <div class="process-step-title">문의 및 견적</div>
+        <div class="process-step-desc">전화·이메일·문의폼으로 행사 일정, 필요 품목, 수량을 알려주시면 빠르게 견적을 드립니다.</div>
+      </div>
+      <div class="process-item reveal reveal-delay-1">
+        <div class="process-num">02</div>
+        <div class="process-step-title">디자인 시안 컨펌</div>
+        <div class="process-step-desc">현수막·사인물 등 제작물의 디자인 시안을 제공하고, 고객 피드백을 반영해 최종 확정합니다.</div>
+      </div>
+      <div class="process-item reveal reveal-delay-2">
+        <div class="process-num">03</div>
+        <div class="process-step-title">맞춤 제작 · 세팅</div>
+        <div class="process-step-desc">컨펌된 시안을 바탕으로 제작 및 행사 장비·용품을 철저히 점검·세팅합니다.</div>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">04</div>
+        <div class="process-step-title">현장 납품 · 설치</div>
+        <div class="process-step-desc">약속된 일시에 자체 차량(밴/용달)으로 현장 납품 및 설치를 진행합니다.</div>
+      </div>
+      <div class="process-item reveal reveal-delay-1">
+        <div class="process-num">05</div>
+        <div class="process-step-title">행사 진행 지원</div>
+        <div class="process-step-desc">필요 시 현장 스탭 지원 및 장비 운용을 도와드립니다.</div>
+      </div>
+      <div class="process-item reveal reveal-delay-2">
+        <div class="process-num">06</div>
+        <div class="process-step-title">장비 회수 · 마무리</div>
+        <div class="process-step-desc">행사 종료 후 신속하게 장비를 회수하고, 세금계산서 등 정산 서류를 처리합니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-head reveal" style="text-align:center">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title" style="margin:0 auto 16px">자주 묻는 질문</h2>
+      <p class="section-sub" style="margin:0 auto">문의 전 자주 하시는 질문을 모았습니다.</p>
+    </div>
+    <div class="faq-grid" id="faqGrid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-tag" style="color:var(--gold2)">Contact Us</div>
+      <h2 class="section-title white reveal" style="margin-bottom:16px">빠른 견적 문의</h2>
+      <p class="section-sub white reveal reveal-delay-1" style="margin-bottom:0">행사 일정과 필요 품목을 알려주시면<br>당일 내 견적을 드립니다.</p>
+      <div style="margin-top:40px">
+        <div class="ci-item reveal">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">위치</div>
+            <div class="ci-value" id="contactAddr">경기도 성남시 (창고: 용인 기흥)<br>서울·수도권 전 지역 납품 가능</div>
+          </div>
+        </div>
+        <div class="ci-item reveal reveal-delay-1">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">전화</div>
+            <div class="ci-value" id="contactTel">010-0000-0000</div>
+          </div>
+        </div>
+        <div class="ci-item reveal reveal-delay-2">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <div class="ci-label">이메일</div>
+            <div class="ci-value" id="contactEmail">enj@example.com</div>
+          </div>
+        </div>
+        <div class="ci-item reveal">
+          <div class="ci-icon">🕐</div>
+          <div>
+            <div class="ci-label">운영시간</div>
+            <div class="ci-value" id="contactHours">평일 09:00 – 18:00<br>행사 당일 현장 지원 가능</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>견적 문의하기</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>회사명 · 담당자</label>
+          <input type="text" id="cf_company" placeholder="회사명 또는 담당자명">
+        </div>
+        <div class="form-group">
+          <label>연락처</label>
+          <input type="tel" id="cf_tel" placeholder="010-0000-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>행사 일정</label>
+        <input type="text" id="cf_date" placeholder="예: 2025년 8월 15일 (행사 날짜)">
+      </div>
+      <div class="form-group">
+        <label>필요 품목 · 서비스</label>
+        <select id="cf_service">
+          <option value="">서비스를 선택해주세요</option>
+          <option>이벤트 용품 대여 (룰렛, 추첨기 등)</option>
+          <option>현수막 · 사인물 제작</option>
+          <option>특수 부스 제작 · 설치</option>
+          <option>복합 (대여 + 제작)</option>
+          <option>기타 문의</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>상세 내용</label>
+        <textarea id="cf_detail" placeholder="행사 장소, 수량, 특이사항 등을 자유롭게 적어주세요."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:4px" onclick="submitContact()">견적 문의 보내기 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">이앤제이<span> ENJ</span></div>
+        <p class="footer-desc">디자인부터 맞춤 제작, 대여까지<br>이벤트의 모든 것을 함께합니다.<br>수도권 전 지역 납품 가능.</p>
+      </div>
+      <div class="footer-col">
+        <h5>서비스</h5>
+        <a href="#services">이벤트 용품 대여</a>
+        <a href="#services">현수막 · 사인물</a>
+        <a href="#services">특수 부스 제작</a>
+      </div>
+      <div class="footer-col">
+        <h5>정보</h5>
+        <a href="#about">회사소개</a>
+        <a href="#portfolio">포트폴리오</a>
+        <a href="#process">진행 프로세스</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>문의</h5>
+        <a href="#contact">견적 문의</a>
+        <a href="#contact" id="footerTel">010-0000-0000</a>
+        <a href="#contact" id="footerEmail">enj@example.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 이앤제이(ENJ). All rights reserved.</p>
+      <p class="footer-biz" id="footerBiz">사업자번호 : 000-00-00000 | 대표 : 홍길동 | 경기도 성남시</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ADMIN FAB -->
+<div class="admin-fab" title="관리자" onclick="openAdminLogin()">
+  <span>⚙️</span>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAdminLogin()">✕</button>
+    <h2>관리자 로그인</h2>
+    <p class="sub">관리자 비밀번호를 입력하세요.</p>
+    <input type="password" id="pwInput" placeholder="비밀번호" onkeydown="if(event.key==='Enter')checkPw()">
+    <div class="modal-err" id="pwErr"></div>
+    <button class="modal-btn" onclick="checkPw()">로그인</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+  <div class="ap-header">
+    <h1>이앤제이 <span>관리자</span></h1>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="save-indicator" id="saveIndicator">저장 완료 ✓</span>
+      <button class="ap-close" onclick="closeAdmin()">✕ 닫기</button>
+    </div>
+  </div>
+  <div class="ap-body">
+    <div class="ap-tabs">
+      <button class="ap-tab active" onclick="switchTab('hero',this)">메인 화면</button>
+      <button class="ap-tab" onclick="switchTab('portfolio',this)">포트폴리오</button>
+      <button class="ap-tab" onclick="switchTab('about',this)">회사소개</button>
+      <button class="ap-tab" onclick="switchTab('faq',this)">FAQ</button>
+      <button class="ap-tab" onclick="switchTab('contact',this)">연락처</button>
+      <button class="ap-tab" onclick="switchTab('partners',this)">협력사</button>
+    </div>
+
+    <!-- HERO TAB -->
+    <div class="ap-section active" id="tab-hero">
+      <div class="ap-card">
+        <h3>메인 헤드라인 편집</h3>
+        <div class="ap-field"><label>메인 타이틀</label><textarea id="ap_heroTitle">디자인부터 맞춤 제작,
+대여까지 이벤트의 모든 것</textarea></div>
+        <div class="ap-field"><label>서브 문구</label><textarea id="ap_heroSub">관공서·대기업 현장 납품 경험을 바탕으로, 행사 기획부터 현장 설치·회수까지 이앤제이가 함께합니다.</textarea></div>
+        <div class="ap-row">
+          <div class="ap-field"><label>업력 (통계)</label><input type="text" id="ap_statYear" value="10+"></div>
+          <div class="ap-field"><label>납품 실적</label><input type="text" id="ap_statCase" value="500+"></div>
+          <div class="ap-field"><label>파트너 기업</label><input type="text" id="ap_statClient" value="200+"></div>
+        </div>
+        <button class="ap-btn" onclick="saveHero()">저장 및 적용</button>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO TAB -->
+    <div class="ap-section" id="tab-portfolio">
+      <div class="ap-card">
+        <h3>포트폴리오 이미지 업로드</h3>
+        <div class="ap-row">
+          <div class="ap-field"><label>제목</label><input type="text" id="ap_ptitle" placeholder="예: 신한카드 추첨 행사"></div>
+          <div class="ap-field"><label>카테고리</label>
+            <select id="ap_pcat">
+              <option value="gov">관공서·기관</option>
+              <option value="corp">기업 프로모션</option>
+              <option value="expo">전시·박람회</option>
+              <option value="festival">축제·행사</option>
+            </select>
+          </div>
+        </div>
+        <div class="ap-field"><label>납품 품목 설명</label><input type="text" id="ap_pdesc" placeholder="예: 대형 룰렛 1대, 현수막 3종 납품"></div>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" accept="image/*" id="ap_pimg" onchange="previewUpload(this)">
+          <div class="upload-zone-icon">📷</div>
+          <p id="uploadLabel"><strong>클릭</strong>하거나 이미지를 드래그하세요<br><small style="color:rgba(255,255,255,0.25)">JPG, PNG, WEBP 지원</small></p>
+        </div>
+        <div style="margin-top:8px" id="imgPreviewWrap"></div>
+        <button class="ap-btn" style="margin-top:16px" onclick="addPortfolioItem()">포트폴리오 추가</button>
+      </div>
+      <div class="ap-card">
+        <h3>등록된 포트폴리오 <span id="portfolioCount" style="color:var(--gold);font-size:14px"></span></h3>
+        <div class="portfolio-list" id="adminPortfolioList"></div>
+      </div>
+    </div>
+
+    <!-- ABOUT TAB -->
+    <div class="ap-section" id="tab-about">
+      <div class="ap-card">
+        <h3>회사소개 편집</h3>
+        <div class="ap-field"><label>메인 타이틀</label><textarea id="ap_aboutTitle">이벤트 현장의
+든든한 파트너,
+이앤제이(ENJ)</textarea></div>
+        <div class="ap-field"><label>소개 문구</label><textarea id="ap_aboutDesc">단순 장비 대여를 넘어, 행사 컨셉에 맞는 디자인과 맞춤 제작이 모두 가능한 종합 이벤트 파트너입니다.</textarea></div>
+        <div class="ap-row">
+          <div class="ap-field"><label>업력</label><input type="text" id="ap_aboutYear" value="10+"></div>
+          <div class="ap-field"><label>납품 실적</label><input type="text" id="ap_aboutCase" value="500+"></div>
+          <div class="ap-field"><label>파트너</label><input type="text" id="ap_aboutClient" value="200+"></div>
+        </div>
+        <div class="ap-field">
+          <label>대표 이미지 업로드</label>
+          <div class="upload-zone">
+            <input type="file" accept="image/*" id="ap_aboutImg" onchange="setAboutImage(this)">
+            <div class="upload-zone-icon">🖼️</div>
+            <p><strong>클릭</strong>하여 회사 대표 이미지 업로드</p>
+          </div>
+        </div>
+        <button class="ap-btn" onclick="saveAbout()">저장 및 적용</button>
+      </div>
+    </div>
+
+    <!-- FAQ TAB -->
+    <div class="ap-section" id="tab-faq">
+      <div class="ap-card">
+        <h3>FAQ 추가</h3>
+        <div class="ap-field"><label>질문</label><input type="text" id="ap_fq" placeholder="자주 묻는 질문을 입력하세요"></div>
+        <div class="ap-field"><label>답변</label><textarea id="ap_fa" placeholder="답변 내용을 입력하세요"></textarea></div>
+        <button class="ap-btn" onclick="addFaq()">FAQ 추가</button>
+      </div>
+      <div class="ap-card">
+        <h3>등록된 FAQ</h3>
+        <div id="adminFaqList"></div>
+      </div>
+    </div>
+
+    <!-- CONTACT TAB -->
+    <div class="ap-section" id="tab-contact">
+      <div class="ap-card">
+        <h3>연락처 정보 편집</h3>
+        <div class="ap-row">
+          <div class="ap-field"><label>전화번호</label><input type="text" id="ap_tel" placeholder="010-0000-0000"></div>
+          <div class="ap-field"><label>이메일</label><input type="text" id="ap_email" placeholder="enj@example.com"></div>
+        </div>
+        <div class="ap-field"><label>주소</label><textarea id="ap_addr" placeholder="경기도 성남시 ..."></textarea></div>
+        <div class="ap-field"><label>운영 시간</label><input type="text" id="ap_hours" placeholder="평일 09:00 – 18:00"></div>
+        <div class="ap-field"><label>사업자 정보 (푸터)</label><input type="text" id="ap_biz" placeholder="사업자번호 : 000-00-00000 | 대표 : 홍길동"></div>
+        <button class="ap-btn" onclick="saveContact()">저장 및 적용</button>
+      </div>
+    </div>
+
+    <!-- PARTNERS TAB -->
+    <div class="ap-section" id="tab-partners">
+      <div class="ap-card">
+        <h3>협력사 추가</h3>
+        <div style="display:flex;gap:10px;align-items:flex-end">
+          <div class="ap-field" style="flex:1;margin-bottom:0"><label>협력사 이름</label><input type="text" id="ap_partner" placeholder="예: 삼성전자"></div>
+          <button class="ap-btn" onclick="addPartner()">추가</button>
+        </div>
+      </div>
+      <div class="ap-card">
+        <h3>등록된 협력사</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px" id="adminPartnerList"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== STORAGE HELPERS =====
+const STORAGE_KEYS = {
+  portfolio:'enj_portfolio',
+  faq:'enj_faq',
+  hero:'enj_hero',
+  about:'enj_about',
+  contact:'enj_contact',
+  partners:'enj_partners'
+};
+const memStore = {};
+
+async function storageGet(key){
+  try{
+    if(window.storage){
+      const r = await window.storage.get(key);
+      return r ? JSON.parse(r.value) : null;
+    }
+  }catch(e){}
+  return memStore[key] || null;
+}
+async function storageSet(key,val){
+  try{
+    if(window.storage){
+      await window.storage.set(key, JSON.stringify(val));
+    }
+  }catch(e){}
+  memStore[key] = val;
+}
+
+// ===== APP STATE =====
+let portfolioItems = [];
+let faqItems = [];
+let siteData = {};
+
+// ===== DEFAULTS =====
+const defaultFaq = [
+  {q:'파손 시 배상 규정이 어떻게 되나요?',a:'대여 물품 파손 또는 분실 시 수리·교체 비용을 청구드립니다. 계약 시 파손 보증금 별도 협의가 가능합니다.'},
+  {q:'배송 방법과 기준은 어떻게 되나요?',a:'자체 차량(밴/용달)으로 직접 납품합니다. 수도권 내 배송비는 거리·물량에 따라 협의 후 결정됩니다.'},
+  {q:'세금계산서 발행이 가능한가요?',a:'네, 세금계산서 및 현금영수증 발행이 가능합니다. 사업자등록증을 보내주시면 처리해드립니다.'},
+  {q:'최소 대여 기간이 있나요?',a:'기본 1일 단위로 대여가 가능합니다. 장기 대여 시 별도 할인을 적용해드립니다.'},
+  {q:'디자인 시안은 언제 받아볼 수 있나요?',a:'주문 확정 후 2~3 영업일 내에 초안을 제공합니다. 수정은 최대 2회까지 무료입니다.'},
+  {q:'당일 급행 제작·납품도 가능한가요?',a:'재고 상황 및 일정에 따라 가능한 경우가 있습니다. 먼저 전화 문의 부탁드립니다.'}
+];
+
+const defaultPortfolio = [
+  {id:1,title:'신한카드 고객 감사 행사',category:'corp',desc:'대형 룰렛 2대, 전동 추첨기 1대, 현수막 5종 납품',img:''},
+  {id:2,title:'농림축산식품부 홍보 행사',category:'gov',desc:'체험 부스 3개 설치, 포토존 제작, 사인물 일체 제작',img:''},
+  {id:3,title:'KINTEX 전시회 부스 설치',category:'expo',desc:'브랜드 부스 2개 제작, 배너 10종, 포맥스 사인물 납품',img:''},
+  {id:4,title:'성남시 지역 축제 지원',category:'festival',desc:'행사 용품 전체 대여·설치, 현수막 20종 제작',img:''},
+  {id:5,title:'LG전자 신제품 론칭 행사',category:'corp',desc:'포토존 부스 제작, X배너 8종, 폼보드 사인물 제작',img:''},
+  {id:6,title:'코엑스 박람회 전시 부스',category:'expo',desc:'2층 특수 부스 기획·제작·설치, 전시 용품 일체',img:''}
+];
+
+// ===== INIT =====
+async function init(){
+  // Load stored data
+  const storedPortfolio = await storageGet(STORAGE_KEYS.portfolio);
+  portfolioItems = storedPortfolio || defaultPortfolio;
+
+  const storedFaq = await storageGet(STORAGE_KEYS.faq);
+  faqItems = storedFaq || defaultFaq;
+
+  const storedHero = await storageGet(STORAGE_KEYS.hero);
+  if(storedHero) applyHero(storedHero);
+
+  const storedAbout = await storageGet(STORAGE_KEYS.about);
+  if(storedAbout) applyAbout(storedAbout);
+
+  const storedContact = await storageGet(STORAGE_KEYS.contact);
+  if(storedContact) applyContact(storedContact);
+
+  const storedPartners = await storageGet(STORAGE_KEYS.partners);
+  if(storedPartners) applyPartners(storedPartners);
+
+  renderPortfolio('all');
+  renderFaq();
+  setupReveal();
+}
+
+// ===== HERO =====
+function applyHero(d){
+  if(d.title){
+    const el = document.getElementById('heroTitle');
+    el.innerHTML = d.title.replace(/\n/g,'<br>');
+    const lastLine = d.title.split('\n').pop();
+    el.innerHTML = el.innerHTML.replace(lastLine,'<span class="highlight">'+lastLine+'</span>');
+  }
+  if(d.sub) document.getElementById('heroSub').textContent = d.sub;
+  if(d.statYear) document.getElementById('statYear').innerHTML = d.statYear+'<span style="font-size:18px;color:var(--gold)">+</span>';
+  if(d.statCase) document.getElementById('statCase').innerHTML = d.statCase+'<span style="font-size:18px;color:var(--gold)">+</span>';
+  if(d.statClient) document.getElementById('statClient').innerHTML = d.statClient+'<span style="font-size:18px;color:var(--gold)">+</span>';
+}
+async function saveHero(){
+  const d = {
+    title: document.getElementById('ap_heroTitle').value,
+    sub: document.getElementById('ap_heroSub').value,
+    statYear: document.getElementById('ap_statYear').value,
+    statCase: document.getElementById('ap_statCase').value,
+    statClient: document.getElementById('ap_statClient').value
+  };
+  await storageSet(STORAGE_KEYS.hero, d);
+  applyHero(d);
+  showToast('메인 화면이 저장되었습니다 ✓');
+  flashSave();
+}
+
+// ===== ABOUT =====
+function applyAbout(d){
+  if(d.title){
+    document.getElementById('aboutTitle').innerHTML = d.title.replace(/\n/g,'<br>');
+  }
+  if(d.desc) document.getElementById('aboutDesc').textContent = d.desc;
+  if(d.year) document.getElementById('aboutYear').textContent = d.year;
+  if(d.cases) document.getElementById('aboutCase').textContent = d.cases;
+  if(d.client) document.getElementById('aboutClient').textContent = d.client;
+  if(d.imgData){
+    const box = document.getElementById('aboutImgBox');
+    box.innerHTML = '<img src="'+d.imgData+'" alt="회사 이미지" style="width:100%;height:100%;object-fit:cover">';
+  }
+}
+function setAboutImage(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const box = document.getElementById('aboutImgBox');
+    box.innerHTML = '<img src="'+e.target.result+'" alt="회사 이미지" style="width:100%;height:100%;object-fit:cover">';
+  };
+  reader.readAsDataURL(file);
+}
+async function saveAbout(){
+  const imgEl = document.querySelector('#aboutImgBox img');
+  const d = {
+    title: document.getElementById('ap_aboutTitle').value,
+    desc: document.getElementById('ap_aboutDesc').value,
+    year: document.getElementById('ap_aboutYear').value,
+    cases: document.getElementById('ap_aboutCase').value,
+    client: document.getElementById('ap_aboutClient').value,
+    imgData: imgEl ? imgEl.src : ''
+  };
+  await storageSet(STORAGE_KEYS.about, d);
+  applyAbout(d);
+  showToast('회사소개가 저장되었습니다 ✓');
+  flashSave();
+}
+
+// ===== CONTACT =====
+function applyContact(d){
+  if(d.tel){document.getElementById('contactTel').textContent = d.tel; document.getElementById('footerTel').textContent = d.tel;}
+  if(d.email){document.getElementById('contactEmail').textContent = d.email; document.getElementById('footerEmail').textContent = d.email;}
+  if(d.addr) document.getElementById('contactAddr').innerHTML = d.addr.replace(/\n/g,'<br>');
+  if(d.hours) document.getElementById('contactHours').innerHTML = d.hours.replace(/\n/g,'<br>');
+  if(d.biz) document.getElementById('footerBiz').textContent = d.biz;
+}
+async function saveContact(){
+  const d = {
+    tel: document.getElementById('ap_tel').value,
+    email: document.getElementById('ap_email').value,
+    addr: document.getElementById('ap_addr').value,
+    hours: document.getElementById('ap_hours').value,
+    biz: document.getElementById('ap_biz').value
+  };
+  await storageSet(STORAGE_KEYS.contact, d);
+  applyContact(d);
+  showToast('연락처 정보가 저장되었습니다 ✓');
+  flashSave();
+}
+
+// ===== PARTNERS =====
+let partnersList = ['신한카드','농림축산식품부','삼성전자','현대자동차','문화체육관광부','LG전자','코엑스','KINTEX','서울시청','경기도청'];
+function applyPartners(list){
+  partnersList = list;
+  const container = document.getElementById('partnersList');
+  if(container) container.innerHTML = list.map(p=>`<div class="partner-chip">${p}</div>`).join('');
+}
+async function addPartner(){
+  const val = document.getElementById('ap_partner').value.trim();
+  if(!val) return;
+  partnersList.push(val);
+  document.getElementById('ap_partner').value = '';
+  await storageSet(STORAGE_KEYS.partners, partnersList);
+  applyPartners(partnersList);
+  renderAdminPartners();
+  showToast('협력사가 추가되었습니다 ✓');
+}
+async function removePartner(i){
+  partnersList.splice(i,1);
+  await storageSet(STORAGE_KEYS.partners, partnersList);
+  applyPartners(partnersList);
+  renderAdminPartners();
+}
+function renderAdminPartners(){
+  const c = document.getElementById('adminPartnerList');
+  c.innerHTML = partnersList.map((p,i)=>`
+    <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.06);border-radius:8px;padding:6px 10px 6px 12px">
+      <span style="font-size:13px;color:var(--white)">${p}</span>
+      <button class="ap-btn ap-btn-sm ap-btn-danger" onclick="removePartner(${i})" style="padding:2px 8px;font-size:11px">✕</button>
+    </div>`).join('');
+}
+
+// ===== PORTFOLIO =====
+let currentFilter = 'all';
+const catLabels = {gov:'관공서·기관',corp:'기업 프로모션',expo:'전시·박람회',festival:'축제·행사'};
+function renderPortfolio(filter){
+  currentFilter = filter;
+  const grid = document.getElementById('portfolioGrid');
+  const filtered = filter==='all' ? portfolioItems : portfolioItems.filter(i=>i.category===filter);
+  if(!filtered.length){
+    grid.innerHTML = '<div class="portfolio-empty"><div style="font-size:40px">📂</div><p>등록된 포트폴리오가 없습니다.</p></div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(item=>`
+    <div class="portfolio-item" data-cat="${item.category}">
+      <div class="portfolio-img">
+        ${item.img ? `<img src="${item.img}" alt="${item.title}" loading="lazy">` : `<div class="portfolio-img-placeholder"><div class="icon">🎪</div><p>이미지 준비중</p></div>`}
+        <div class="portfolio-cat-badge">${catLabels[item.category]||item.category}</div>
+      </div>
+      <div class="portfolio-info">
+        <h4>${item.title}</h4>
+        <p>${item.desc||''}</p>
+      </div>
+    </div>`).join('');
+}
+function filterPortfolio(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPortfolio(cat);
+}
+function previewUpload(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('imgPreviewWrap').innerHTML =
+      `<img src="${e.target.result}" style="max-height:120px;border-radius:8px;border:1px solid rgba(255,255,255,0.1)" alt="미리보기">`;
+    document.getElementById('uploadLabel').innerHTML = `<strong style="color:var(--gold)">✓ 이미지 선택됨</strong>`;
+  };
+  reader.readAsDataURL(file);
+}
+async function addPortfolioItem(){
+  const title = document.getElementById('ap_ptitle').value.trim();
+  const cat = document.getElementById('ap_pcat').value;
+  const desc = document.getElementById('ap_pdesc').value.trim();
+  const imgInput = document.getElementById('ap_pimg');
+  if(!title){showToast('제목을 입력해주세요',true);return;}
+  const readImg = () => new Promise(res=>{
+    if(!imgInput.files[0]){res('');return;}
+    const r = new FileReader();
+    r.onload = e=>res(e.target.result);
+    r.readAsDataURL(imgInput.files[0]);
+  });
+  const imgData = await readImg();
+  const item = {id:Date.now(),title,category:cat,desc,img:imgData};
+  portfolioItems.unshift(item);
+  await storageSet(STORAGE_KEYS.portfolio, portfolioItems);
+  renderPortfolio(currentFilter);
+  renderAdminPortfolio();
+  document.getElementById('ap_ptitle').value='';
+  document.getElementById('ap_pdesc').value='';
+  document.getElementById('ap_pimg').value='';
+  document.getElementById('imgPreviewWrap').innerHTML='';
+  document.getElementById('uploadLabel').innerHTML='<strong>클릭</strong>하거나 이미지를 드래그하세요<br><small style="color:rgba(255,255,255,0.25)">JPG, PNG, WEBP 지원</small>';
+  showToast('포트폴리오가 추가되었습니다 ✓');
+}
+async function removePortfolioItem(id){
+  portfolioItems = portfolioItems.filter(i=>i.id!==id);
+  await storageSet(STORAGE_KEYS.portfolio, portfolioItems);
+  renderPortfolio(currentFilter);
+  renderAdminPortfolio();
+  showToast('포트폴리오 항목이 삭제되었습니다');
+}
+function renderAdminPortfolio(){
+  const c = document.getElementById('adminPortfolioList');
+  const cnt = document.getElementById('portfolioCount');
+  cnt.textContent = `(${portfolioItems.length}개)`;
+  if(!portfolioItems.length){c.innerHTML='<p style="font-size:13px;color:rgba(255,255,255,0.3)">등록된 항목이 없습니다.</p>';return;}
+  c.innerHTML = portfolioItems.map(item=>`
+    <div class="portfolio-list-item">
+      <div class="pli-img">${item.img?`<img src="${item.img}" alt="${item.title}">`:`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.2);font-size:20px">🎪</div>`}</div>
+      <div class="pli-info">
+        <h4>${item.title}</h4>
+        <p>${catLabels[item.category]||item.category}</p>
+        <div class="pli-actions">
+          <button class="ap-btn ap-btn-sm ap-btn-danger" onclick="removePortfolioItem(${item.id})">삭제</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ===== FAQ =====
+function renderFaq(){
+  const grid = document.getElementById('faqGrid');
+  grid.innerHTML = faqItems.map((f,i)=>`
+    <div class="faq-item" id="faqItem${i}">
+      <div class="faq-q" onclick="toggleFaq(${i})">
+        <span>${f.q}</span>
+        <span class="arrow"></span>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>`).join('');
+}
+function toggleFaq(i){
+  const item = document.getElementById('faqItem'+i);
+  item.classList.toggle('open');
+}
+async function addFaq(){
+  const q = document.getElementById('ap_fq').value.trim();
+  const a = document.getElementById('ap_fa').value.trim();
+  if(!q||!a){showToast('질문과 답변을 모두 입력하세요',true);return;}
+  faqItems.push({q,a});
+  await storageSet(STORAGE_KEYS.faq, faqItems);
+  renderFaq();
+  renderAdminFaq();
+  document.getElementById('ap_fq').value='';
+  document.getElementById('ap_fa').value='';
+  showToast('FAQ가 추가되었습니다 ✓');
+}
+async function removeFaq(i){
+  faqItems.splice(i,1);
+  await storageSet(STORAGE_KEYS.faq, faqItems);
+  renderFaq();
+  renderAdminFaq();
+}
+function renderAdminFaq(){
+  const c = document.getElementById('adminFaqList');
+  c.innerHTML = faqItems.map((f,i)=>`
+    <div class="faq-list-item">
+      <div class="faq-q-text">Q. ${f.q}</div>
+      <div class="faq-a-text">A. ${f.a}</div>
+      <div class="faq-actions">
+        <button class="ap-btn ap-btn-sm ap-btn-danger" onclick="removeFaq(${i})">삭제</button>
+      </div>
+    </div>`).join('');
+}
+
+// ===== CONTACT FORM =====
+function submitContact(){
+  const company = document.getElementById('cf_company').value.trim();
+  const tel = document.getElementById('cf_tel').value.trim();
+  const date = document.getElementById('cf_date').value.trim();
+  const service = document.getElementById('cf_service').value;
+  if(!company||!tel||!service){showToast('필수 항목을 입력해주세요',true);return;}
+  showToast('문의가 접수되었습니다! 빠른 시일 내 연락드리겠습니다 ✓');
+  document.getElementById('cf_company').value='';
+  document.getElementById('cf_tel').value='';
+  document.getElementById('cf_date').value='';
+  document.getElementById('cf_service').value='';
+  document.getElementById('cf_detail').value='';
+}
+
+// ===== ADMIN =====
+function openAdminLogin(){
+  document.getElementById('loginModal').classList.add('show');
+  setTimeout(()=>document.getElementById('pwInput').focus(),100);
+}
+function closeAdminLogin(){
+  document.getElementById('loginModal').classList.remove('show');
+  document.getElementById('pwInput').value='';
+  document.getElementById('pwErr').textContent='';
+}
+function checkPw(){
+  const pw = document.getElementById('pwInput').value;
+  if(pw==='*1234'){
+    closeAdminLogin();
+    openAdmin();
+  } else {
+    document.getElementById('pwErr').textContent='비밀번호가 올바르지 않습니다.';
+    document.getElementById('pwInput').value='';
+    document.getElementById('pwInput').focus();
+  }
+}
+function openAdmin(){
+  document.getElementById('adminPanel').classList.add('show');
+  document.body.style.overflow='hidden';
+  // Sync inputs with current data
+  syncAdminInputs();
+  renderAdminPortfolio();
+  renderAdminFaq();
+  renderAdminPartners();
+}
+function syncAdminInputs(){
+  // Sync contact
+  document.getElementById('ap_tel').value = document.getElementById('contactTel').textContent;
+  document.getElementById('ap_email').value = document.getElementById('contactEmail').textContent;
+  document.getElementById('ap_addr').value = document.getElementById('contactAddr').textContent.trim();
+  document.getElementById('ap_hours').value = document.getElementById('contactHours').textContent.trim();
+  document.getElementById('ap_biz').value = document.getElementById('footerBiz').textContent;
+}
+function closeAdmin(){
+  document.getElementById('adminPanel').classList.remove('show');
+  document.body.style.overflow='';
+}
+function switchTab(id, btn){
+  document.querySelectorAll('.ap-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.ap-section').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg, isErr=false){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderColor = isErr ? '#E24B4A' : 'var(--gold)';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'),3200);
+}
+function flashSave(){
+  const s = document.getElementById('saveIndicator');
+  s.classList.add('saved');
+  setTimeout(()=>s.classList.remove('saved'),3000);
+}
+
+// ===== SCROLL REVEAL =====
+function setupReveal(){
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+// ===== MOBILE NAV =====
+function toggleMobile(){
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+function closeMobile(){
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+// ===== SCROLL NAV HIGHLIGHT =====
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+window.addEventListener('scroll',()=>{
+  const h = document.getElementById('header');
+  h.style.background = window.scrollY>80 ? 'rgba(10,22,40,0.98)' : 'rgba(10,22,40,0.96)';
+});
+
+// ===== DRAG & DROP UPLOAD =====
+const zone = document.getElementById('uploadZone');
+if(zone){
+  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('dragover')});
+  zone.addEventListener('dragleave',()=>zone.classList.remove('dragover'));
+  zone.addEventListener('drop',e=>{
+    e.preventDefault();zone.classList.remove('dragover');
+    const f = e.dataTransfer.files[0];
+    if(f&&f.type.startsWith('image/')){
+      const dt = new DataTransfer();dt.items.add(f);
+      document.getElementById('ap_pimg').files = dt.files;
+      previewUpload(document.getElementById('ap_pimg'));
+    }
+  });
+}
+
+// ===== START =====
+init();
+</script>
+</body>
+</html>
